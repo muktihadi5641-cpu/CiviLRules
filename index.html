@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Civil Engineering Rules — Platform</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    background: linear-gradient(145deg, #F3F4F6 0%, #EEF2FF 55%, #F0F9FF 100%);
+    background-attachment: fixed;
+    color: #1E293B;
+    font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+  /* ── Cards ── */
+  .card {
+    background: #FFFFFF;
+    border-radius: 20px;
+    box-shadow: 0 2px 16px rgba(99,102,241,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    border: 1px solid rgba(226,232,240,0.7);
+  }
+  .card-indigo {
+    background: linear-gradient(135deg, #EEF2FF 0%, #F0F9FF 100%);
+    border-radius: 20px;
+    border: 1px solid rgba(165,180,252,0.3);
+    box-shadow: 0 2px 16px rgba(99,102,241,0.06);
+  }
+  .card-glow {
+    box-shadow: 0 4px 32px rgba(59,130,246,0.12), 0 1px 6px rgba(0,0,0,0.04);
+  }
+
+  /* ── Badges ── */
+  .badge {
+    display: inline-flex; align-items: center; padding: 2px 9px;
+    border-radius: 99px; font-size: 11px; font-weight: 600; letter-spacing: 0.03em;
+  }
+  .badge-blue   { background:#EFF6FF; color:#2563EB; border:1px solid #BFDBFE; }
+  .badge-indigo { background:#EEF2FF; color:#4F46E5; border:1px solid #C7D2FE; }
+  .badge-teal   { background:#F0FDFA; color:#0D9488; border:1px solid #99F6E4; }
+  .badge-green  { background:#F0FDF4; color:#16A34A; border:1px solid #BBF7D0; }
+  .badge-orange { background:#FFF7ED; color:#EA580C; border:1px solid #FED7AA; }
+  .badge-purple { background:#FAF5FF; color:#7C3AED; border:1px solid #DDD6FE; }
+  .badge-red    { background:#FEF2F2; color:#DC2626; border:1px solid #FECACA; }
+
+  /* ── Buttons ── */
+  .btn-primary {
+    background: linear-gradient(135deg, #3B82F6, #4F46E5);
+    color: #FFF; padding: 9px 20px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 2px 8px rgba(79,70,229,0.25);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #2563EB, #4338CA);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(79,70,229,0.32);
+  }
+  .btn-teal {
+    background: linear-gradient(135deg, #0D9488, #0891B2);
+    color: #FFF; padding: 9px 20px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 2px 8px rgba(13,148,136,0.2);
+  }
+  .btn-teal:hover {
+    background: linear-gradient(135deg, #0F766E, #0E7490);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(13,148,136,0.28);
+  }
+  .btn-green {
+    background: linear-gradient(135deg, #16A34A, #0D9488);
+    color: #FFF; padding: 9px 22px; border-radius: 10px;
+    font-size: 13px; font-weight: 600; border: none; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 2px 8px rgba(22,163,74,0.2);
+  }
+  .btn-green:hover {
+    background: linear-gradient(135deg, #15803D, #0F766E);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(22,163,74,0.28);
+  }
+  .btn-ghost {
+    background: #FFFFFF; color: #64748B;
+    padding: 8px 16px; border-radius: 10px; font-size: 13px;
+    border: 1px solid #E2E8F0; cursor: pointer; transition: all 0.2s;
+    font-weight: 500;
+  }
+  .btn-ghost:hover { background: #F8FAFF; color: #3B82F6; border-color: #BFDBFE; }
+
+  /* ── Inputs ── */
+  .input-field {
+    background: #FAFBFF; border: 1.5px solid #E2E8F0;
+    border-radius: 10px; color: #1E293B;
+    padding: 9px 13px; font-size: 13px; width: 100%;
+    outline: none; transition: all 0.2s;
+  }
+  .input-field:focus {
+    border-color: #818CF8; background: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(129,140,248,0.12);
+  }
+  .input-field::placeholder { color: #94A3B8; }
+  select.input-field { cursor: pointer; }
+  select.input-field option { background: #fff; color: #1E293B; }
+
+  /* ── Table rows ── */
+  .table-row:nth-child(even) { background: #F8FAFF; }
+  .table-row:hover { background: #EFF6FF; }
+  .table-row.selected { background: #EFF6FF; border-left: 3px solid #3B82F6; }
+
+  /* ── Misc ── */
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #16A34A; animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.2)} }
+
+  .sni-card { transition: all 0.2s; }
+  .sni-card:hover {
+    transform: translateY(-3px);
+    border-color: #A5B4FC !important;
+    box-shadow: 0 8px 28px rgba(99,102,241,0.12);
+  }
+
+  .code-block {
+    background: #F8FAFF; border: 1.5px solid #E2E8F0; border-radius: 12px;
+    padding: 14px 16px; font-family: 'JetBrains Mono','Fira Code','Courier New', monospace;
+    font-size: 12px; color: #3730A3; line-height: 1.75;
+  }
+
+  .approved-overlay {
+    display: none; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    border-radius: 20px; align-items: center; justify-content: center;
+    flex-direction: column; z-index: 10;
+  }
+  .approved-overlay.show { display: flex; }
+
+  .meter-bar { height: 5px; background: #EEF2FF; border-radius: 99px; overflow: hidden; }
+  .meter-fill { height: 100%; border-radius: 99px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+  /* ── Nav ── */
+  .nav-item-active {
+    background: linear-gradient(135deg, #EFF6FF, #EEF2FF) !important;
+    color: #3B82F6 !important;
+    border-left: 3px solid #3B82F6;
+  }
+  .nav-section-title {
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .08em; color: #CBD5E1; margin: 0 0 8px 10px;
+  }
+
+  /* ── Tab bar ── */
+  .tab-btn-active {
+    color: #4F46E5 !important;
+    border-bottom-color: #4F46E5 !important;
+  }
+
+  /* ── PDF loading bar animation ── */
+  @keyframes pdf-progress {
+    0%   { transform: translateX(-100%); opacity: 1; }
+    60%  { transform: translateX(0%);    opacity: 1; }
+    100% { transform: translateX(100%);  opacity: 0; }
+  }
+  #pdf-loading-bar { transform-origin: left; overflow: hidden; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ TOP NAV ═══════════════════ -->
+<header style="background:rgba(255,255,255,0.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(226,232,240,0.8);position:sticky;top:0;z-index:100;box-shadow:0 1px 12px rgba(99,102,241,0.06);">
+  <div style="max-width:1440px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;height:60px;">
+    <!-- Logo -->
+    <div style="display:flex;align-items:center;gap:11px;flex-shrink:0;">
+      <div style="width:36px;height:36px;background:linear-gradient(135deg,#3B82F6,#4F46E5);border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(79,70,229,0.3);">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#fff" stroke-width="2" fill="rgba(255,255,255,0.25)"/><path d="M9 22V12h6v10" stroke="#fff" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <span style="font-weight:800;font-size:15px;color:#0F172A;letter-spacing:-.4px;">Civil<span style="background:linear-gradient(90deg,#3B82F6,#4F46E5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Eng</span>Rules</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div style="flex:1;max-width:500px;position:relative;margin-left:8px;">
+      <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.4;" width="15" height="15" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="#64748B" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="#64748B" stroke-width="2"/></svg>
+      <input id="global-search" class="input-field" placeholder="Cari regulasi SNI, profil baja, formula..." style="padding-left:36px;background:rgba(248,250,255,0.8);" oninput="globalSearch(this.value)"/>
+    </div>
+
+    <div style="margin-left:auto;display:flex;align-items:center;gap:10px;">
+      <span class="badge badge-green" style="padding:4px 10px;"><span class="pulse-dot" style="margin-right:6px;"></span>AI Online</span>
+      <span class="badge badge-indigo">v2.1.0</span>
+      <div style="width:34px;height:34px;background:linear-gradient(135deg,#3B82F6,#7C3AED);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(79,70,229,0.3);">H</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════ LAYOUT ═══════════════════ -->
+<div style="max-width:1440px;margin:0 auto;display:flex;min-height:calc(100vh - 60px);">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside id="sidebar" style="width:232px;flex-shrink:0;background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);border-right:1px solid rgba(226,232,240,0.7);padding:24px 0;position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;">
+    <nav>
+      <div style="padding:0 16px;margin-bottom:8px;">
+        <p class="nav-section-title">Menu Utama</p>
+        <div id="nav-items"></div>
+      </div>
+
+      <div style="padding:0 16px;margin-top:24px;">
+        <p class="nav-section-title">Status</p>
+        <div style="padding:16px;border-radius:16px;background:linear-gradient(135deg,#EEF2FF,#F0F9FF);border:1px solid rgba(165,180,252,0.3);">
+          <p style="font-size:11px;color:#64748B;margin:0 0 6px;font-weight:500;">Database Coverage</p>
+          <div class="meter-bar" style="margin-bottom:8px;"><div class="meter-fill" style="width:72%;background:linear-gradient(90deg,#3B82F6,#4F46E5);"></div></div>
+          <p style="font-size:12px;color:#4F46E5;font-weight:600;margin:0;">2,847 / 3,950 regulasi</p>
+        </div>
+
+        <div style="margin-top:12px;padding:14px;border-radius:16px;background:#F0FDF4;border:1px solid #BBF7D0;">
+          <div style="display:flex;align-items:center;gap:7px;">
+            <span class="pulse-dot"></span>
+            <span style="font-size:12px;font-weight:600;color:#15803D;">AI Pipeline Active</span>
+          </div>
+          <p style="font-size:11px;color:#16A34A;margin:4px 0 0;">Ingestion agent berjalan</p>
+        </div>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ─── MAIN CONTENT ─── -->
+  <main style="flex:1;padding:32px 32px;overflow-x:hidden;min-width:0;">
+    <!-- Tab bar -->
+    <div style="border-bottom:2px solid #F1F5F9;margin-bottom:32px;display:flex;gap:0;overflow-x:auto;background:rgba(255,255,255,0.6);border-radius:14px 14px 0 0;padding:4px 4px 0;">
+      <div id="tab-bar"></div>
+    </div>
+
+    <!-- Tab panels -->
+    <div id="tab-dashboard" class="tab-panel"></div>
+    <div id="tab-steel"     class="tab-panel" style="display:none;"></div>
+    <div id="tab-sni"       class="tab-panel" style="display:none;"></div>
+    <div id="tab-calc"      class="tab-panel" style="display:none;"></div>
+    <div id="tab-cms"       class="tab-panel" style="display:none;"></div>
+  </main>
+</div>
+
+<!-- ══════════════════════════  JAVASCRIPT  ═══════════════════════════ -->
+<script>
+// ─── NAV CONFIG ─────────────────────────────────────────────────────────────
+const TABS = [
+  { id:'dashboard', label:'Dashboard',       icon:'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6', color:'#3B82F6' },
+  { id:'steel',     label:'Tabel Baja',       icon:'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10', color:'#3B82F6' },
+  { id:'sni',       label:'Regulasi SNI',     icon:'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z', color:'#7C3AED' },
+  { id:'calc',      label:'Kalkulator',       icon:'M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z', color:'#059669' },
+  { id:'cms',       label:'AI Ingestion CMS', icon:'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z', color:'#0D9488' },
+];
+
+// ─── NAV RENDER ─────────────────────────────────────────────────────────────
+const navContainer = document.getElementById('nav-items');
+const tabBar = document.getElementById('tab-bar');
+TABS.forEach(t => {
+  const a = document.createElement('button');
+  a.id = 'nav-' + t.id;
+  a.className = 'nav-item';
+  a.onclick = () => switchTab(t.id);
+  a.style.cssText = 'display:flex;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:11px;border:none;border-left:3px solid transparent;background:transparent;color:#64748B;font-size:13px;font-weight:500;cursor:pointer;text-align:left;transition:all .2s;margin-bottom:3px;';
+  a.innerHTML = `<svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="${t.icon}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.label}`;
+  navContainer.appendChild(a);
+
+  const tb = document.createElement('button');
+  tb.id = 'tab-btn-' + t.id;
+  tb.className = 'tab-btn';
+  tb.onclick = () => switchTab(t.id);
+  tb.style.cssText = 'padding:11px 20px;border:none;border-bottom:2.5px solid transparent;background:transparent;color:#94A3B8;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:7px;border-radius:10px 10px 0 0;transition:all .2s;';
+  tb.innerHTML = `<svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="${t.icon}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${t.label}`;
+  tabBar.appendChild(tb);
+});
+
+let activeTab = 'dashboard';
+function switchTab(id) {
+  activeTab = id;
+  TABS.forEach(t => {
+    const nav   = document.getElementById('nav-'+t.id);
+    const btn   = document.getElementById('tab-btn-'+t.id);
+    const panel = document.getElementById('tab-'+t.id);
+    const isActive = t.id === id;
+    // nav
+    if (isActive) {
+      nav.style.background = 'linear-gradient(135deg,#EFF6FF,#EEF2FF)';
+      nav.style.color = '#3B82F6';
+      nav.style.borderLeftColor = '#3B82F6';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.color = '#64748B';
+      nav.style.borderLeftColor = 'transparent';
+    }
+    // tab btn
+    btn.style.color = isActive ? '#4F46E5' : '#94A3B8';
+    btn.style.borderBottomColor = isActive ? '#4F46E5' : 'transparent';
+    btn.style.background = isActive ? '#FFFFFF' : 'transparent';
+    // panel
+    panel.style.display = isActive ? 'block' : 'none';
+  });
+}
+switchTab('dashboard');
+
+// ══════════════════════════════════════════════════════════════════════════
+//  TAB 1: DASHBOARD
+// ══════════════════════════════════════════════════════════════════════════
+document.getElementById('tab-dashboard').innerHTML = `
+<div>
+  <!-- Page header -->
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+    <div>
+      <h1 style="margin:0;font-size:24px;font-weight:800;color:#0F172A;letter-spacing:-.5px;">Platform Overview</h1>
+      <p style="margin:5px 0 0;font-size:13px;color:#64748B;">Civil Engineering Rules — Knowledge Base & AI Platform</p>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-ghost" style="font-size:12px;">↻ Refresh</button>
+      <button class="btn-primary" style="font-size:12px;">+ Import Data</button>
+    </div>
+  </div>
+
+  <!-- Bento Row 1: KPI Cards -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:20px;">
+    ${[
+      { label:'Regulasi SNI', val:'2,847', sub:'+12 minggu ini', icon:'📋', color:'#3B82F6', grad:'linear-gradient(135deg,#EFF6FF,#F0F9FF)', dot:'#3B82F6' },
+      { label:'Profil Baja',  val:'486',   sub:'WF, H, L, C, T, HSS', icon:'⚙️', color:'#4F46E5', grad:'linear-gradient(135deg,#EEF2FF,#F5F3FF)', dot:'#4F46E5' },
+      { label:'Formula Aktif',val:'134',   sub:'23 modul perhitungan', icon:'∑', color:'#0D9488', grad:'linear-gradient(135deg,#F0FDFA,#ECFDF5)', dot:'#0D9488' },
+      { label:'Pengguna Aktif',val:'1,240',sub:'+8% bulan ini',   icon:'👷', color:'#7C3AED', grad:'linear-gradient(135deg,#FAF5FF,#F5F3FF)', dot:'#7C3AED' },
+    ].map(c=>`
+    <div class="card" style="padding:22px 20px;background:${c.grad};border-color:rgba(226,232,240,0.5);">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;">
+        <span style="font-size:24px;">${c.icon}</span>
+        <span style="width:8px;height:8px;border-radius:50%;background:${c.dot};box-shadow:0 0 0 3px ${c.dot}22;"></span>
+      </div>
+      <p style="margin:0 0 2px;font-size:11px;color:#64748B;text-transform:uppercase;letter-spacing:.07em;font-weight:600;">${c.label}</p>
+      <p style="margin:0 0 4px;font-size:30px;font-weight:800;color:${c.color};letter-spacing:-1px;">${c.val}</p>
+      <p style="margin:0;font-size:11px;color:#94A3B8;">${c.sub}</p>
+    </div>`).join('')}
+  </div>
+
+  <!-- Bento Row 2 -->
+  <div style="display:grid;grid-template-columns:2.2fr 1.4fr 1.4fr;gap:18px;margin-bottom:20px;">
+
+    <!-- Database modules -->
+    <div class="card" style="padding:24px;">
+      <p style="margin:0 0 20px;font-size:14px;font-weight:700;color:#0F172A;">Modul Database</p>
+      ${[
+        { name:'Regulasi SNI Beton',   val:92, color:'#3B82F6', count:'412 dokumen' },
+        { name:'Baja Struktural',       val:78, color:'#4F46E5', count:'186 profil' },
+        { name:'Regulasi Pondasi',      val:65, color:'#7C3AED', count:'98 dokumen' },
+        { name:'Beban & Gempa (SNI)',   val:88, color:'#0D9488', count:'234 dokumen' },
+        { name:'Tulangan & Rebar',      val:71, color:'#EA580C', count:'142 aturan'  },
+      ].map(m=>`
+      <div style="margin-bottom:15px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+          <span style="font-size:12px;color:#475569;font-weight:500;">${m.name}</span>
+          <span style="font-size:12px;color:#94A3B8;">${m.count} · <span style="color:${m.color};font-weight:600;">${m.val}%</span></span>
+        </div>
+        <div class="meter-bar"><div class="meter-fill" style="width:${m.val}%;background:${m.color};"></div></div>
+      </div>`).join('')}
+    </div>
+
+    <!-- AI Pipeline -->
+    <div class="card-indigo" style="padding:24px;">
+      <p style="margin:0 0 18px;font-size:14px;font-weight:700;color:#3730A3;">AI Pipeline Status</p>
+      ${[
+        { label:'Ingestion Agent',  status:'Running',  badge:'badge-green'  },
+        { label:'OCR Processor',    status:'Idle',     badge:'badge-blue'   },
+        { label:'Embedding Engine', status:'Running',  badge:'badge-green'  },
+        { label:'RAG Retriever',    status:'Ready',    badge:'badge-teal'   },
+        { label:'HITL Queue',       status:'12 items', badge:'badge-orange' },
+        { label:'LLM Orchestrator', status:'Online',   badge:'badge-green'  },
+      ].map(s=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(165,180,252,0.2);">
+        <span style="font-size:12px;color:#475569;">${s.label}</span>
+        <span class="badge ${s.badge}">${s.status}</span>
+      </div>`).join('')}
+    </div>
+
+    <!-- Recent activity -->
+    <div class="card" style="padding:24px;">
+      <p style="margin:0 0 18px;font-size:14px;font-weight:700;color:#0F172A;">Aktivitas Terbaru</p>
+      ${[
+        { time:'2 mnt lalu',  msg:'SNI 2847:2019 Bab 9 diperbarui', type:'badge-blue'   },
+        { time:'18 mnt lalu', msg:'Admin approved 3 steel sections', type:'badge-green'  },
+        { time:'1 jam lalu',  msg:'Agent crawled bsn.go.id (14 PDF)',type:'badge-teal'   },
+        { time:'3 jam lalu',  msg:'WF 400×200 series indexed',       type:'badge-purple' },
+        { time:'5 jam lalu',  msg:'Formula: Ld calculator updated',  type:'badge-orange' },
+        { time:'Kemarin',     msg:'SNI 1726:2019 Gempa diparsing',   type:'badge-blue'   },
+      ].map(a=>`
+      <div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9;align-items:flex-start;">
+        <span class="badge ${a.type}" style="flex-shrink:0;margin-top:1px;font-size:10px;">${a.time}</span>
+        <span style="font-size:12px;color:#64748B;line-height:1.45;">${a.msg}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- Bento Row 3: Quick access -->
+  <div>
+    <p style="font-size:14px;font-weight:700;color:#0F172A;margin:0 0 16px;">Akses Cepat</p>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;">
+      ${[
+        { label:'Tabel Baja WF',  icon:'⚙', tab:'steel', color:'#3B82F6', colorLight:'#EFF6FF', borderH:'#BFDBFE', desc:'486 profil' },
+        { label:'SNI Beton',      icon:'🏗', tab:'sni',   color:'#7C3AED', colorLight:'#FAF5FF', borderH:'#DDD6FE', desc:'SNI 2847:2019' },
+        { label:'Kalkulator ld',  icon:'∑', tab:'calc',  color:'#059669', colorLight:'#F0FDF4', borderH:'#BBF7D0', desc:'Dev. Length' },
+        { label:'SNI Gempa',      icon:'🌏', tab:'sni',   color:'#EA580C', colorLight:'#FFF7ED', borderH:'#FED7AA', desc:'SNI 1726:2019' },
+        { label:'AI CMS Review',  icon:'🤖', tab:'cms',   color:'#0D9488', colorLight:'#F0FDFA', borderH:'#99F6E4', desc:'12 pending' },
+      ].map(q=>`
+      <div onclick="switchTab('${q.tab}')"
+           style="cursor:pointer;padding:20px 16px;border-radius:18px;background:#FFFFFF;border:1.5px solid #F1F5F9;text-align:center;transition:all .2s;box-shadow:0 2px 10px rgba(0,0,0,0.04);"
+           onmouseover="this.style.background='${q.colorLight}';this.style.borderColor='${q.borderH}';this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,0.08)'"
+           onmouseout="this.style.background='#FFFFFF';this.style.borderColor='#F1F5F9';this.style.transform='none';this.style.boxShadow='0 2px 10px rgba(0,0,0,0.04)'">
+        <div style="font-size:24px;margin-bottom:10px;">${q.icon}</div>
+        <p style="margin:0 0 4px;font-size:12px;font-weight:700;color:#1E293B;">${q.label}</p>
+        <p style="margin:0;font-size:11px;color:#94A3B8;">${q.desc}</p>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>`;
+
+// ══════════════════════════════════════════════════════════════════════════
+//  TAB 2: STEEL TABLES
+// ══════════════════════════════════════════════════════════════════════════
+const STEEL_DATA = [
+  ['WF 100×50',  100,  50, 5.0, 7.0, 11.85,  187,  37.5,  14.8,  5.91,  41.5, 9.30, 'BJ41'],
+  ['WF 125×60',  125,  60, 6.0, 8.0, 16.98,  413,  66.0,  28.3,  9.44,  73.1, 13.3, 'BJ41'],
+  ['WF 150×75',  150,  75, 5.0, 7.0, 17.85,  666,  88.8,  49.5, 13.2,  98.7, 14.0, 'BJ41'],
+  ['WF 175×90',  175,  90, 5.0, 8.0, 23.05, 1210, 138,    97.5, 21.7, 153,   18.1, 'BJ41'],
+  ['WF 200×100', 200, 100, 5.5, 8.0, 26.67, 1810, 181,   134,   26.8, 200,   20.9, 'BJ41'],
+  ['WF 250×125', 250, 125, 6.0, 9.0, 36.97, 4050, 324,   294,   47.0, 358,   29.0, 'BJ41'],
+  ['WF 300×150', 300, 150, 6.5, 9.0, 46.78, 7210, 481,   508,   67.7, 531,   36.7, 'BJ41'],
+  ['WF 350×175', 350, 175, 7.0,11.0, 63.14,13600, 775,   984,  112,   857,   49.6, 'BJ41'],
+  ['WF 400×200', 400, 200, 8.0,13.0, 84.12,23700,1190,  1740,  174,  1320,   66.0, 'BJ41'],
+  ['WF 450×200', 450, 200, 9.0,14.0, 96.76,33500,1490,  1870,  187,  1660,   76.0, 'BJ41'],
+  ['WF 500×200', 500, 200, 10.0,16.0,114.2, 47800,1910, 2140,  214,  2140,   89.7, 'BJ41'],
+  ['WF 600×200', 600, 200, 11.0,17.0,134.4, 75600,2520, 2270,  227,  2870,  106,   'BJ41'],
+  ['WF 200×100', 200, 100, 5.5, 8.0, 26.67, 1810, 181,   134,   26.8, 200,   20.9, 'BJ37'],
+  ['WF 300×150', 300, 150, 6.5, 9.0, 46.78, 7210, 481,   508,   67.7, 531,   36.7, 'BJ37'],
+  ['WF 400×200', 400, 200, 8.0,13.0, 84.12,23700,1190,  1740,  174,  1320,   66.0, 'BJ37'],
+  ['H 100×100',  100, 100, 6.0, 8.0, 21.90,  383,  76.5, 134,   26.7,  86.4,  17.2, 'BJ41'],
+  ['H 150×150',  150, 150, 7.0,10.0, 40.14, 1640, 219,   563,   75.1,  245,   31.5, 'BJ41'],
+  ['H 200×200',  200, 200, 8.0,12.0, 63.53, 4720, 472,  1600,  160,   522,   49.9, 'BJ41'],
+  ['H 250×250',  250, 250, 9.0,14.0, 92.18,10800, 867,  3650,  292,   951,   72.4, 'BJ41'],
+  ['H 300×300',  300, 300,10.0,15.0,119.8, 20400,1360,  6750,  450,  1500,   94.0, 'BJ41'],
+  ['H 350×350',  350, 350,12.0,19.0,173.9, 40300,2300, 13600,  776,  2550,  137,   'BJ41'],
+  ['H 400×400',  400, 400,13.0,21.0,218.7, 66600,3330, 22400, 1120,  3680,  172,   'BJ41'],
+];
+
+const GRADES = {
+  BJ37: { fy:240, fu:370, e:200 },
+  BJ41: { fy:250, fu:410, e:200 },
+  BJ50: { fy:290, fu:500, e:200 },
+  BJ55: { fy:410, fu:550, e:200 },
+};
+
+let steelFilter = { grade:'ALL', type:'ALL', search:'' };
+let selectedRow = -1;
+
+function renderSteelTable() {
+  const filtered = STEEL_DATA.filter((r,i) => {
+    const matchGrade  = steelFilter.grade === 'ALL' || r[12] === steelFilter.grade;
+    const matchType   = steelFilter.type  === 'ALL' || r[0].startsWith(steelFilter.type);
+    const matchSearch = steelFilter.search==='' || r[0].toLowerCase().includes(steelFilter.search.toLowerCase());
+    return matchGrade && matchType && matchSearch;
+  });
+
+  const tbody = document.getElementById('steel-tbody');
+  tbody.innerHTML = filtered.map((r,i) => {
+    const actualIdx = STEEL_DATA.indexOf(r);
+    const isSel = actualIdx === selectedRow;
+    return `<tr class="table-row${isSel?' selected':''}" onclick="selectSteelRow(${actualIdx})" style="cursor:pointer;border-bottom:1px solid #F1F5F9;">
+      <td style="padding:10px 14px;font-size:12px;font-weight:700;color:#3B82F6;">${r[0]}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;color:#475569;">${r[1]}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;color:#475569;">${r[2]}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;color:#475569;">${r[3]}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;color:#475569;">${r[4]}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;color:#475569;">${r[5]}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;font-weight:600;color:#1E293B;">${r[6].toLocaleString()}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;color:#475569;">${r[10]}</td>
+      <td style="padding:10px 14px;font-size:12px;text-align:center;color:#475569;">${r[11]}</td>
+      <td style="padding:10px 14px;text-align:center;"><span class="badge ${r[12]==='BJ41'?'badge-blue':r[12]==='BJ37'?'badge-teal':'badge-purple'}">${r[12]}</span></td>
+    </tr>`;
+  }).join('');
+
+  document.getElementById('steel-count').textContent = `${filtered.length} profil`;
+}
+
+function selectSteelRow(idx) {
+  selectedRow = idx;
+  renderSteelTable();
+  const r = STEEL_DATA[idx];
+  const g = GRADES[r[12]];
+  document.getElementById('steel-detail').innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+      <div>
+        <p style="margin:0;font-size:18px;font-weight:800;color:#1E293B;">${r[0]}</p>
+        <p style="margin:4px 0 0;font-size:12px;color:#64748B;">Grade ${r[12]}  ·  fy = ${g.fy} MPa  ·  fu = ${g.fu} MPa  ·  E = ${g.e} GPa</p>
+      </div>
+      <span class="badge badge-green">✓ Verified</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px;">
+      ${[
+        ['H (tinggi)',`${r[1]} mm`],['B (lebar)',`${r[2]} mm`],['tw (web)',`${r[3]} mm`],
+        ['tf (flange)',`${r[4]} mm`],['A (luas)',`${r[5]} cm²`],['Berat',`${r[11]} kg/m`],
+      ].map(([k,v])=>`<div style="background:#F8FAFF;border:1.5px solid #E2E8F0;border-radius:12px;padding:12px 14px;">
+        <p style="margin:0 0 3px;font-size:10px;color:#94A3B8;text-transform:uppercase;letter-spacing:.05em;font-weight:600;">${k}</p>
+        <p style="margin:0;font-size:16px;font-weight:700;color:#1E293B;">${v}</p>
+      </div>`).join('')}
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px;">
+      ${[
+        ['Ix (cm⁴)',r[6].toLocaleString()],['Sx (cm³)',r[7]],['rx (cm)',(Math.sqrt(r[6]/r[5])).toFixed(2)],
+        ['Iy (cm⁴)',r[8]],['Sy (cm³)',r[9]],['ry (cm)',(Math.sqrt(r[8]/r[5])).toFixed(2)],
+      ].map(([k,v])=>`<div style="background:#F0FDFA;border:1.5px solid #99F6E4;border-radius:12px;padding:12px 14px;">
+        <p style="margin:0 0 3px;font-size:10px;color:#0D9488;text-transform:uppercase;letter-spacing:.05em;font-weight:600;">${k}</p>
+        <p style="margin:0;font-size:16px;font-weight:700;color:#0F766E;">${v}</p>
+      </div>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn-primary" style="font-size:12px;padding:7px 16px;" onclick="alert('Data disalin ke clipboard: '+JSON.stringify({designation:'${r[0]}',grade:'${r[12]}',fy_mpa:${g.fy},fu_mpa:${g.fu},area_cm2:${r[5]},ix_cm4:${r[6]},sx_cm3:${r[7]}},null,2))">Copy JSON</button>
+      <button class="btn-teal" style="font-size:12px;padding:7px 16px;" onclick="switchTab('calc');setTimeout(()=>{document.getElementById('calc-section').value='${r[0]}';},100)">Gunakan di Kalkulator</button>
+    </div>
+  `;
+  document.getElementById('steel-detail').style.display = 'block';
+}
+
+document.getElementById('tab-steel').innerHTML = `
+<div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+    <div>
+      <h1 style="margin:0;font-size:24px;font-weight:800;color:#0F172A;letter-spacing:-.5px;">Tabel Profil Baja</h1>
+      <p style="margin:5px 0 0;font-size:13px;color:#64748B;">Properti penampang baja struktural sesuai SNI & AISC</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="badge badge-blue" id="steel-count">21 profil</span>
+      <button class="btn-ghost" style="font-size:12px;" onclick="alert('Export ke CSV / JSON coming soon')">↓ Export</button>
+    </div>
+  </div>
+
+  <!-- Grade cards -->
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;">
+    ${Object.entries(GRADES).map(([g,v])=>`
+    <div class="card" style="padding:16px;cursor:pointer;transition:all .2s;"
+         onclick="steelFilter.grade='${g}';document.querySelectorAll('.grade-btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');renderSteelTable()"
+         onmouseover="this.style.borderColor='#A5B4FC';this.style.transform='translateY(-2px)'"
+         onmouseout="this.style.borderColor='rgba(226,232,240,0.7)';this.style.transform='none'">
+      <p style="margin:0 0 2px;font-size:13px;font-weight:800;color:#3B82F6;">${g}</p>
+      <p style="margin:0 0 8px;font-size:11px;color:#64748B;">fy = ${v.fy} MPa  |  fu = ${v.fu} MPa</p>
+      <div class="meter-bar"><div class="meter-fill" style="width:${Math.round(v.fy/5.5)}%;background:linear-gradient(90deg,#3B82F6,#4F46E5);"></div></div>
+    </div>`).join('')}
+  </div>
+
+  <!-- Filters -->
+  <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
+    <input class="input-field" style="width:240px;" placeholder="🔍  Cari profil..." oninput="steelFilter.search=this.value;renderSteelTable()"/>
+    <select class="input-field" style="width:140px;" onchange="steelFilter.grade=this.value;renderSteelTable()">
+      <option value="ALL">Semua Grade</option>
+      <option value="BJ37">BJ37</option>
+      <option value="BJ41">BJ41</option>
+    </select>
+    <select class="input-field" style="width:150px;" onchange="steelFilter.type=this.value;renderSteelTable()">
+      <option value="ALL">Semua Tipe</option>
+      <option value="WF">WF (Wide Flange)</option>
+      <option value="H">H-Beam</option>
+    </select>
+    <button class="btn-ghost" style="font-size:12px;" onclick="steelFilter={grade:'ALL',type:'ALL',search:''};document.querySelectorAll('.input-field').forEach(i=>{if(i.tagName==='INPUT')i.value='';if(i.tagName==='SELECT')i.selectedIndex=0;});renderSteelTable()">✕ Reset</button>
+  </div>
+
+  <!-- Table -->
+  <div class="card" style="overflow:hidden;margin-bottom:18px;">
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:800px;">
+        <thead>
+          <tr style="background:linear-gradient(90deg,#EEF2FF,#F0F9FF);border-bottom:2px solid #E2E8F0;">
+            ${['Designasi','H (mm)','B (mm)','tw (mm)','tf (mm)','A (cm²)','Ix (cm⁴)','Zx (cm³)','Berat (kg/m)','Grade'].map(h=>`<th style="padding:12px 14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#475569;text-align:${h==='Designasi'||h==='Grade'?'left':'center'};">${h}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody id="steel-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Detail panel -->
+  <div id="steel-detail" class="card card-glow" style="padding:24px;display:none;border:1.5px solid #BFDBFE;">
+    <p style="color:#94A3B8;font-size:13px;">Klik baris untuk melihat detail properti</p>
+  </div>
+</div>`;
+renderSteelTable();
+
+// ══════════════════════════════════════════════════════════════════════════
+//  TAB 3: SNI REGULATORY HUB
+// ══════════════════════════════════════════════════════════════════════════
+// Shared placeholder PDF URL for all entries (replace with real BSN document URLs in production)
+const _PDF_BASE = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf-test.pdf';
+
+const SNI_DATA = {
+  concrete: [
+    { code:'SNI 2847:2019', title:'Persyaratan Beton Struktural untuk Bangunan Gedung', year:2019, articles:26, status:'Aktif', tag:'Utama', fileUrl: _PDF_BASE },
+    { code:'SNI 03-2847-2002', title:'Tata Cara Perencanaan Struktur Beton (Lama)', year:2002, articles:23, status:'Superseded', tag:'Lama', fileUrl: _PDF_BASE },
+    { code:'SNI 1974:2011', title:'Cara Uji Kuat Tekan Beton Silinder', year:2011, articles:8, status:'Aktif', tag:'Pengujian', fileUrl: _PDF_BASE },
+    { code:'SNI 7656:2012', title:'Prosedur Pemilihan Campuran Beton Normal', year:2012, articles:12, status:'Aktif', tag:'Mix Design', fileUrl: _PDF_BASE },
+  ],
+  steel: [
+    { code:'SNI 1729:2015', title:'Spesifikasi untuk Bangunan Gedung Baja Struktural', year:2015, articles:31, status:'Aktif', tag:'Utama', fileUrl: _PDF_BASE },
+    { code:'SNI 2052:2017', title:'Baja Tulangan Beton', year:2017, articles:14, status:'Aktif', tag:'Tulangan', fileUrl: _PDF_BASE },
+    { code:'SNI 7971:2013', title:'Struktur Baja Canai Dingin', year:2013, articles:19, status:'Aktif', tag:'Cold-Formed', fileUrl: _PDF_BASE },
+    { code:'SNI 03-1729-2002', title:'Tata Cara Perencanaan Struktur Baja (Lama)', year:2002, articles:22, status:'Superseded', tag:'Lama', fileUrl: _PDF_BASE },
+  ],
+  earthquake: [
+    { code:'SNI 1726:2019', title:'Tata Cara Perencanaan Ketahanan Gempa untuk Bangunan', year:2019, articles:24, status:'Aktif', tag:'Utama', fileUrl: _PDF_BASE },
+    { code:'SNI 1726:2012', title:'Tata Cara Perencanaan Ketahanan Gempa (Rev. 2012)', year:2012, articles:22, status:'Superseded', tag:'Lama', fileUrl: _PDF_BASE },
+    { code:'SNI 1727:2020', title:'Peta Bahaya Gempa Indonesia', year:2020, articles:6, status:'Aktif', tag:'Peta', fileUrl: _PDF_BASE },
+    { code:'SNI 7860:2020', title:'Ketentuan Seismik untuk Bangunan Gedung Beton', year:2020, articles:18, status:'Aktif', tag:'Khusus', fileUrl: _PDF_BASE },
+  ],
+  loading: [
+    { code:'SNI 1727:2020', title:'Beban Minimum untuk Perancangan Bangunan Gedung', year:2020, articles:20, status:'Aktif', tag:'Utama', fileUrl: _PDF_BASE },
+    { code:'SNI 1725:2016', title:'Pembebanan untuk Jembatan', year:2016, articles:16, status:'Aktif', tag:'Jembatan', fileUrl: _PDF_BASE },
+    { code:'SNI 03-1726-1989', title:'Pedoman Perencanaan untuk Rumah (Lama)', year:1989, articles:10, status:'Superseded', tag:'Lama', fileUrl: _PDF_BASE },
+    { code:'SNI 7973:2013', title:'Spesifikasi Desain untuk Konstruksi Kayu', year:2013, articles:15, status:'Aktif', tag:'Kayu', fileUrl: _PDF_BASE },
+  ],
+};
+
+const DOMAINS = [
+  { key:'concrete',   label:'Beton Struktural', icon:'🏗', color:'#3B82F6', bg:'#EFF6FF', border:'#BFDBFE' },
+  { key:'steel',      label:'Baja Struktural',  icon:'⚙', color:'#4F46E5', bg:'#EEF2FF', border:'#C7D2FE' },
+  { key:'earthquake', label:'Beban Gempa',       icon:'🌏', color:'#EA580C', bg:'#FFF7ED', border:'#FED7AA' },
+  { key:'loading',    label:'Beban & Muatan',    icon:'⚖', color:'#7C3AED', bg:'#FAF5FF', border:'#DDD6FE' },
+];
+
+document.getElementById('tab-sni').innerHTML = `
+<div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+    <div>
+      <h1 style="margin:0;font-size:24px;font-weight:800;color:#0F172A;letter-spacing:-.5px;">Regulasi SNI</h1>
+      <p style="margin:5px 0 0;font-size:13px;color:#64748B;">Standar Nasional Indonesia — Basis Data Regulasi Terstruktur</p>
+    </div>
+    <input class="input-field" id="sni-search" style="width:260px;" placeholder="🔍  Cari kode SNI..." oninput="filterSNI()"/>
+  </div>
+
+  <div id="sni-content">
+    ${DOMAINS.map(d=>`
+    <div style="margin-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #F1F5F9;">
+        <div style="width:38px;height:38px;border-radius:12px;background:${d.bg};border:1.5px solid ${d.border};display:flex;align-items:center;justify-content:center;font-size:18px;">${d.icon}</div>
+        <div>
+          <p style="margin:0;font-size:15px;font-weight:800;color:${d.color};">${d.label}</p>
+          <p style="margin:0;font-size:11px;color:#94A3B8;">${SNI_DATA[d.key].length} regulasi tersedia</p>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;" id="sni-grid-${d.key}">
+        ${SNI_DATA[d.key].map(r=>`
+        <div class="card sni-card" style="padding:20px;cursor:pointer;" onclick="openSNI('${r.code}','${r.title}','${r.status}',${r.year},${r.articles},'${r.fileUrl}')">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
+            <span style="font-size:12px;font-weight:800;color:${d.color};font-family:monospace;letter-spacing:.03em;">${r.code}</span>
+            <div style="display:flex;gap:5px;flex-shrink:0;margin-left:8px;">
+              <span class="badge ${r.status==='Aktif'?'badge-green':'badge-red'}">${r.status}</span>
+              <span class="badge badge-indigo">${r.tag}</span>
+            </div>
+          </div>
+          <p style="margin:0 0 12px;font-size:12px;color:#475569;line-height:1.55;">${r.title}</p>
+          <div style="display:flex;gap:14px;">
+            <span style="font-size:11px;color:#94A3B8;">📅 ${r.year}</span>
+            <span style="font-size:11px;color:#94A3B8;">📄 ${r.articles} pasal</span>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`).join('')}
+  </div>
+
+  <!-- SNI Info Modal -->
+  <div id="sni-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.5);backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;" onclick="if(event.target===this)this.style.display='none'">
+    <div id="sni-modal-content" style="background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:24px;padding:32px;width:94%;max-width:520px;max-height:80vh;overflow-y:auto;position:relative;box-shadow:0 24px 64px rgba(15,23,42,0.15);">
+      <button onclick="document.getElementById('sni-modal').style.display='none'" style="position:absolute;top:16px;right:16px;background:#F1F5F9;border:none;color:#64748B;font-size:16px;cursor:pointer;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;">✕</button>
+      <div id="sni-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- PDF Viewer Modal -->
+  <div id="pdf-viewer-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.6);backdrop-filter:blur(10px);z-index:300;align-items:center;justify-content:center;" onclick="if(event.target===this)closePdfModal()">
+    <div style="background:#FFFFFF;border:1.5px solid #E2E8F0;border-radius:24px;width:94%;max-width:940px;height:88vh;display:flex;flex-direction:column;position:relative;box-shadow:0 32px 80px rgba(15,23,42,0.22);overflow:hidden;">
+      <!-- PDF Modal Header -->
+      <div style="padding:18px 24px;border-bottom:1.5px solid #F1F5F9;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:#FFFFFF;border-radius:24px 24px 0 0;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,#EFF6FF,#EEF2FF);border:1.5px solid #C7D2FE;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;">📄</div>
+          <div>
+            <p id="pdf-modal-code" style="margin:0;font-size:13px;font-weight:800;color:#3B82F6;font-family:monospace;"></p>
+            <p id="pdf-modal-title" style="margin:0;font-size:12px;color:#64748B;max-width:500px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <a id="pdf-download-btn" href="#" download target="_blank"
+             style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#3B82F6,#4F46E5);color:#fff;padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;text-decoration:none;box-shadow:0 2px 8px rgba(79,70,229,0.25);transition:all .2s;"
+             onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 6px 18px rgba(79,70,229,0.32)'"
+             onmouseout="this.style.transform='none';this.style.boxShadow='0 2px 8px rgba(79,70,229,0.25)'">
+            ⬇ Download PDF
+          </a>
+          <button onclick="closePdfModal()" style="background:#F1F5F9;border:none;color:#64748B;font-size:15px;cursor:pointer;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;transition:all .2s;"
+            onmouseover="this.style.background='#E2E8F0'" onmouseout="this.style.background='#F1F5F9'">✕</button>
+        </div>
+      </div>
+      <!-- PDF iframe area -->
+      <div style="flex:1;position:relative;background:#F8FAFF;">
+        <div id="pdf-loading-bar" style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#3B82F6,#4F46E5);animation:pdf-progress 1.6s ease-in-out infinite;z-index:2;"></div>
+        <iframe id="pdf-iframe" src="" style="width:100%;height:100%;border:none;" onload="document.getElementById('pdf-loading-bar').style.display='none'"></iframe>
+      </div>
+      <!-- PDF Modal Footer -->
+      <div style="padding:12px 24px;border-top:1.5px solid #F1F5F9;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:#FAFBFF;border-radius:0 0 24px 24px;">
+        <span style="font-size:11px;color:#94A3B8;">📌 File ini adalah placeholder simulasi. Ganti <code style="font-size:10px;color:#4F46E5;">fileUrl</code> dengan URL BSN resmi di production.</span>
+        <button onclick="closePdfModal()" class="btn-ghost" style="font-size:12px;padding:6px 14px;">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+function openSNI(code, title, status, year, articles, fileUrl) {
+  // Store fileUrl on the modal for the PDF viewer button
+  document.getElementById('sni-modal').dataset.fileUrl   = fileUrl || '';
+  document.getElementById('sni-modal').dataset.pdfCode  = code;
+  document.getElementById('sni-modal').dataset.pdfTitle = title;
+
+  document.getElementById('sni-modal-body').innerHTML = `
+    <div style="margin-bottom:20px;">
+      <span class="badge badge-blue" style="font-family:monospace;font-size:12px;margin-bottom:12px;display:inline-block;">${code}</span>
+      <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#0F172A;line-height:1.35;">${title}</h3>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <span class="badge ${status==='Aktif'?'badge-green':'badge-red'}">${status}</span>
+        <span style="font-size:12px;color:#64748B;">Tahun ${year}  ·  ${articles} pasal utama</span>
+      </div>
+    </div>
+    <div class="code-block" style="margin-bottom:18px;">
+// RAG snippet context
+{
+  "source": "${code}",
+  "status": "${status}",
+  "year": ${year},
+  "articles": ${articles},
+  "domain": "Structural Engineering",
+  "jurisdiction": "Indonesia",
+  "language": "Bahasa Indonesia",
+  "fileUrl": "${fileUrl || 'N/A'}"
+}
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn-primary" style="font-size:12px;display:flex;align-items:center;gap:6px;"
+        onclick="openPdfModal(document.getElementById('sni-modal').dataset.fileUrl, document.getElementById('sni-modal').dataset.pdfCode, document.getElementById('sni-modal').dataset.pdfTitle)">
+        📄 Lihat Detail Regulasi
+      </button>
+      <button class="btn-teal" style="font-size:12px;" onclick="alert('Query AI untuk ${code}...')">🤖 Tanya AI</button>
+      <button class="btn-ghost" style="font-size:12px;" onclick="document.getElementById('sni-modal').style.display='none'">Tutup</button>
+    </div>`;
+  document.getElementById('sni-modal').style.display = 'flex';
+}
+
+function openPdfModal(fileUrl, code, title) {
+  if (!fileUrl) { alert('URL dokumen belum tersedia.'); return; }
+  // Close the info modal first
+  document.getElementById('sni-modal').style.display = 'none';
+  // Set PDF modal content
+  document.getElementById('pdf-modal-code').textContent  = code;
+  document.getElementById('pdf-modal-title').textContent = title;
+  document.getElementById('pdf-download-btn').href       = fileUrl;
+  // Reset loading bar
+  const bar = document.getElementById('pdf-loading-bar');
+  bar.style.display = 'block';
+  bar.style.animation = 'none';
+  void bar.offsetWidth; // reflow
+  bar.style.animation = '';
+  // Load iframe
+  document.getElementById('pdf-iframe').src = fileUrl;
+  document.getElementById('pdf-viewer-modal').style.display = 'flex';
+}
+
+function closePdfModal() {
+  document.getElementById('pdf-viewer-modal').style.display = 'none';
+  // Stop iframe load to avoid background network activity
+  document.getElementById('pdf-iframe').src = '';
+}
+
+function filterSNI() {
+  const q = document.getElementById('sni-search').value.toLowerCase();
+  DOMAINS.forEach(d => {
+    const grid = document.getElementById('sni-grid-'+d.key);
+    if (!grid) return;
+    SNI_DATA[d.key].forEach((r,i) => {
+      const el = grid.children[i];
+      if (el) el.style.display = (!q || r.code.toLowerCase().includes(q) || r.title.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  });
+}
+
+// ══════════════════════════════════════════════════════════════════════════
+//  TAB 4: FORMULA CALCULATOR
+// ══════════════════════════════════════════════════════════════════════════
+document.getElementById('tab-calc').innerHTML = `
+<div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+    <div>
+      <h1 style="margin:0;font-size:24px;font-weight:800;color:#0F172A;letter-spacing:-.5px;">Formula Auto-Calculator</h1>
+      <p style="margin:5px 0 0;font-size:13px;color:#64748B;">Konversi satuan & kalkulator struktural terintegrasi</p>
+    </div>
+    <span class="badge badge-teal">SNI 2847:2019</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
+
+    <!-- Left: Unit Converter -->
+    <div>
+      <div class="card" style="padding:26px;margin-bottom:18px;">
+        <p style="margin:0 0 20px;font-size:14px;font-weight:700;color:#0F172A;">⚖ Konversi Satuan</p>
+        <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:end;margin-bottom:18px;">
+          <div>
+            <label style="font-size:11px;color:#64748B;display:block;margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;">Nilai Input</label>
+            <input class="input-field" id="conv-val" type="number" value="100" oninput="doConvert()"/>
+          </div>
+          <div style="text-align:center;padding-bottom:10px;">
+            <span style="font-size:22px;color:#3B82F6;font-weight:300;">→</span>
+          </div>
+          <div>
+            <label style="font-size:11px;color:#64748B;display:block;margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;">Hasil</label>
+            <div class="input-field" id="conv-result" style="background:linear-gradient(135deg,#F0FDFA,#ECFDF5);color:#059669;font-weight:800;font-size:14px;border-color:#99F6E4;">—</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+          <div>
+            <label style="font-size:11px;color:#64748B;display:block;margin-bottom:7px;font-weight:600;">Dari</label>
+            <select class="input-field" id="conv-from" onchange="doConvert()">
+              <option value="kN">kN (Kilonewton)</option>
+              <option value="N">N (Newton)</option>
+              <option value="tf">tf (Ton-force)</option>
+              <option value="kg">kg (Kilogram-force)</option>
+              <option value="kNm">kN·m (Momen)</option>
+              <option value="MPa">MPa (Tekanan)</option>
+              <option value="kPa">kPa (Tekanan)</option>
+              <option value="mm">mm (Panjang)</option>
+              <option value="cm">cm (Panjang)</option>
+              <option value="m">m (Panjang)</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px;color:#64748B;display:block;margin-bottom:7px;font-weight:600;">Ke</label>
+            <select class="input-field" id="conv-to" onchange="doConvert()">
+              <option value="kg">kg (Kilogram-force)</option>
+              <option value="N">N (Newton)</option>
+              <option value="tf">tf (Ton-force)</option>
+              <option value="kN">kN (Kilonewton)</option>
+              <option value="kNm">kN·m (Momen)</option>
+              <option value="MPa">MPa (Tekanan)</option>
+              <option value="kPa">kPa (Tekanan)</option>
+              <option value="mm">mm (Panjang)</option>
+              <option value="cm">cm (Panjang)</option>
+              <option value="m">m (Panjang)</option>
+            </select>
+          </div>
+        </div>
+        <div id="conv-formula" class="code-block" style="font-size:11px;">// Rumus konversi akan tampil di sini</div>
+      </div>
+
+      <!-- Quick convert table -->
+      <div class="card" style="padding:22px;">
+        <p style="margin:0 0 16px;font-size:13px;font-weight:700;color:#0F172A;">Tabel Referensi Cepat</p>
+        <table style="width:100%;border-collapse:collapse;">
+          <thead><tr style="border-bottom:2px solid #F1F5F9;">${['Dari','→','Ke','Faktor'].map(h=>`<th style="padding:8px 10px;font-size:10px;text-transform:uppercase;color:#94A3B8;font-weight:700;text-align:left;">${h}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${[
+              ['1 kN','→','101.97 kg','× 101.97'],
+              ['1 kN','→','0.1019 tf','× 0.1019'],
+              ['1 tf','→','9.807 kN','× 9.807'],
+              ['1 kg','→','9.807 N','× 9.807'],
+              ['1 MPa','→','1 N/mm²','= direct'],
+              ['1 MPa','→','10.197 kg/cm²','× 10.197'],
+              ['1 kN/m²','→','1 kPa','= direct'],
+            ].map(r=>`<tr class="table-row" style="border-bottom:1px solid #F8FAFF;"><td style="padding:8px 10px;font-size:12px;font-weight:600;color:#3B82F6;">${r[0]}</td><td style="padding:8px 10px;font-size:12px;color:#94A3B8;">${r[1]}</td><td style="padding:8px 10px;font-size:12px;color:#1E293B;">${r[2]}</td><td style="padding:8px 10px;font-size:12px;color:#059669;font-family:monospace;font-weight:600;">${r[3]}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Right: Structural Calculators -->
+    <div>
+      <!-- Calculator selector -->
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+        ${['Dev. Length (ld)','Momen Nominal (Mn)','Luas Tulangan (As)'].map((l,i)=>`<button class="calc-sel-btn ${i===0?'btn-primary':'btn-ghost'}" style="font-size:12px;padding:8px 16px;" onclick="showCalc(${i},this)">${l}</button>`).join('')}
+      </div>
+
+      <!-- Calculator 0: Development Length -->
+      <div id="calc-0" class="card" style="padding:26px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+          <div style="width:38px;height:38px;background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border:1.5px solid #BBF7D0;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#059669;">∑</div>
+          <div>
+            <p style="margin:0;font-size:14px;font-weight:700;color:#0F172A;">Panjang Penyaluran Tulangan (ld)</p>
+            <p style="margin:2px 0 0;font-size:11px;color:#64748B;">SNI 2847:2019 Pasal 25.5.2</p>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+          ${[
+            ['fy (MPa)','calc-fy','400','Tegangan leleh tulangan'],
+            ["fc' (MPa)",'calc-fc','25','Kuat tekan beton'],
+            ['db (mm)','calc-db','22','Diameter tulangan'],
+            ['ψt (koef)','calc-psi-t','1.3','Faktor lokasi (atas=1.3)'],
+            ['ψe (koef)','calc-psi-e','1.0','Faktor coating'],
+            ['λ (lambda)','calc-lambda','1.0','Faktor beton ringan'],
+          ].map(([l,id,v,tip])=>`
+          <div>
+            <label style="font-size:11px;color:#64748B;display:block;margin-bottom:6px;font-weight:600;" title="${tip}">${l}</label>
+            <input class="input-field" id="${id}" type="number" value="${v}" oninput="calcLd()" placeholder="${tip.substring(0,20)}"/>
+          </div>`).join('')}
+        </div>
+        <div id="calc-area">
+          <input class="input-field" id="calc-section" placeholder="Designasi profil (opsional, dari Tabel Baja)" style="margin-bottom:14px;"/>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-bottom:14px;padding:11px;" onclick="calcLd()">⚡ Hitung ld</button>
+        <div id="ld-result" style="display:none;"></div>
+      </div>
+
+      <!-- Calculator 1: Mn -->
+      <div id="calc-1" style="display:none;" class="card" style="padding:26px;">
+        <div style="padding:26px;">
+          <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#0F172A;">Momen Nominal Balok (Mn)</p>
+          <p style="font-size:12px;color:#64748B;margin-bottom:20px;">SNI 2847:2019 — Metode Kekuatan Batas</p>
+          ${[
+            ['fc\' (MPa)','mn-fc','25'],["fy (MPa)",'mn-fy','400'],['b (mm)','mn-b','300'],
+            ['d (mm)','mn-d','500'],['As (mm²)','mn-as','1963','3 D28']
+          ].map(([l,id,v,ph=''])=>`<div style="margin-bottom:12px;">
+            <label style="font-size:11px;color:#64748B;display:block;margin-bottom:6px;font-weight:600;">${l}</label>
+            <input class="input-field" id="${id}" type="number" value="${v}" placeholder="${ph}" oninput="calcMn()"/>
+          </div>`).join('')}
+          <button class="btn-primary" style="width:100%;margin-top:6px;padding:11px;" onclick="calcMn()">⚡ Hitung Mn</button>
+          <div id="mn-result" style="margin-top:14px;"></div>
+        </div>
+      </div>
+
+      <!-- Calculator 2: As -->
+      <div id="calc-2" style="display:none;" class="card" style="padding:26px;">
+        <div style="padding:26px;">
+          <p style="margin:0 0 6px;font-size:14px;font-weight:700;color:#0F172A;">Luas Tulangan Perlu (As)</p>
+          <p style="font-size:12px;color:#64748B;margin-bottom:20px;">Hitung jumlah dan diameter tulangan</p>
+          ${[
+            ['Mu (kN·m)','as-mu','120'],['fy (MPa)','as-fy','400'],["fc' (MPa)",'as-fc','25'],
+            ['b (mm)','as-b','300'],['d (mm)','as-d','500']
+          ].map(([l,id,v])=>`<div style="margin-bottom:12px;">
+            <label style="font-size:11px;color:#64748B;display:block;margin-bottom:6px;font-weight:600;">${l}</label>
+            <input class="input-field" id="${id}" type="number" value="${v}" oninput="calcAs()"/>
+          </div>`).join('')}
+          <button class="btn-primary" style="width:100%;margin-top:6px;padding:11px;" onclick="calcAs()">⚡ Hitung As</button>
+          <div id="as-result" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+// ─── CONVERTER LOGIC ───────────────────────────────────────────────────────
+const CONV = {
+  kN:1000, N:1, tf:9806.65, kg:9.80665,
+  MPa:1e6, kPa:1e3,
+  mm:1, cm:10, m:1000,
+  kNm:1000
+};
+function doConvert() {
+  const val  = parseFloat(document.getElementById('conv-val').value)||0;
+  const from = document.getElementById('conv-from').value;
+  const to   = document.getElementById('conv-to').value;
+  if (!CONV[from]||!CONV[to]) { document.getElementById('conv-result').textContent='N/A'; return; }
+  const result = val * CONV[from] / CONV[to];
+  document.getElementById('conv-result').textContent = result.toLocaleString('id', {maximumFractionDigits:4});
+  document.getElementById('conv-formula').textContent = `// ${val} ${from} = ${result.toFixed(4)} ${to}\n// Faktor: ${(CONV[from]/CONV[to]).toFixed(6)}`;
+}
+doConvert();
+
+// ─── CALC SWITCHER ──────────────────────────────────────────────────────────
+function showCalc(i, btn) {
+  [0,1,2].forEach(j => {
+    document.getElementById('calc-'+j).style.display = j===i?'block':'none';
+  });
+  document.querySelectorAll('.calc-sel-btn').forEach((b,j) => {
+    b.className = (j===i?'btn-primary':'btn-ghost') + ' calc-sel-btn';
+    b.style.cssText = 'font-size:12px;padding:8px 16px;';
+  });
+}
+
+// ─── DEVELOPMENT LENGTH ────────────────────────────────────────────────────
+function calcLd() {
+  const fy   = +document.getElementById('calc-fy').value||400;
+  const fc   = +document.getElementById('calc-fc').value||25;
+  const db   = +document.getElementById('calc-db').value||22;
+  const psiT = +document.getElementById('calc-psi-t').value||1.3;
+  const psiE = +document.getElementById('calc-psi-e').value||1.0;
+  const lam  = +document.getElementById('calc-lambda').value||1.0;
+  const step1 = psiT * psiE;
+  const step2 = lam * Math.sqrt(fc);
+  const ld_raw = (fy * step1) / (1.1 * step2) * db;
+  const ld = Math.max(300, ld_raw);
+  const phi_ld = ld * 0.75;
+  document.getElementById('ld-result').style.display = 'block';
+  document.getElementById('ld-result').innerHTML = `
+    <div style="background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border:1.5px solid #BBF7D0;border-radius:14px;padding:18px;margin-bottom:12px;">
+      <p style="margin:0 0 4px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#16A34A;">HASIL PERHITUNGAN</p>
+      <p style="margin:0 0 6px;font-size:32px;font-weight:900;color:#15803D;letter-spacing:-1px;">ld = ${Math.ceil(ld)} mm</p>
+      <p style="margin:0;font-size:11px;color:#4ADE80;">${ld_raw<300?'⚠ Diambil nilai minimum 300 mm':'✓ Berdasarkan formula SNI 2847:2019'}</p>
+    </div>
+    <div class="code-block" style="font-size:11px;line-height:1.85;">
+Rumus: ld = [fy·ψt·ψe / (1.1·λ·√fc')] × db
+Langkah 1: ψt × ψe = ${psiT} × ${psiE} = ${step1.toFixed(2)}
+Langkah 2: λ × √fc' = ${lam} × √${fc} = ${step2.toFixed(3)}
+Langkah 3: ld = [${fy} × ${step1.toFixed(2)}] / [1.1 × ${step2.toFixed(3)}] × ${db}
+         = ${ld_raw.toFixed(1)} mm
+Ld pakai = max(300, ${ld_raw.toFixed(0)}) = ${Math.ceil(ld)} mm
+Ref: SNI 2847:2019 Pasal 25.5.2</div>`;
+}
+calcLd();
+
+// ─── NOMINAL MOMENT ────────────────────────────────────────────────────────
+function calcMn() {
+  const fc = +document.getElementById('mn-fc').value||25;
+  const fy = +document.getElementById('mn-fy').value||400;
+  const b  = +document.getElementById('mn-b').value||300;
+  const d  = +document.getElementById('mn-d').value||500;
+  const As = +document.getElementById('mn-as').value||1963;
+  const a = As*fy/(0.85*fc*b);
+  const Mn = As*fy*(d - a/2)/1e6;
+  const phiMn = 0.9 * Mn;
+  const rho = As/(b*d);
+  const rhoMin = Math.max(0.25*Math.sqrt(fc)/fy, 1.4/fy);
+  document.getElementById('mn-result').innerHTML = `
+    <div style="background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border:1.5px solid #BBF7D0;border-radius:14px;padding:16px;margin-bottom:12px;">
+      <p style="margin:0 0 4px;font-size:26px;font-weight:900;color:#15803D;letter-spacing:-1px;">Mn = ${Mn.toFixed(2)} kN·m</p>
+      <p style="margin:0;font-size:14px;color:#0D9488;font-weight:600;">φMn = ${phiMn.toFixed(2)} kN·m <span style="font-size:11px;color:#64748B;font-weight:400;">(φ=0.9)</span></p>
+    </div>
+    <div class="code-block" style="font-size:11px;line-height:1.85;">
+a = As·fy / (0.85·fc'·b) = ${a.toFixed(1)} mm
+Mn = As·fy·(d - a/2) = ${Mn.toFixed(2)} kN·m
+ρ = ${rho.toFixed(5)}  |  ρmin = ${rhoMin.toFixed(5)}
+${rho >= rhoMin ? '✓ ρ ≥ ρmin  OK' : '⚠ ρ < ρmin  Perlu ditinjau'}
+Ref: SNI 2847:2019 Pasal 22.2</div>`;
+}
+calcMn();
+
+// ─── REQUIRED STEEL AREA ───────────────────────────────────────────────────
+function calcAs() {
+  const Mu = +document.getElementById('as-mu').value||120;
+  const fy = +document.getElementById('as-fy').value||400;
+  const fc = +document.getElementById('as-fc').value||25;
+  const b  = +document.getElementById('as-b').value||300;
+  const d  = +document.getElementById('as-d').value||500;
+  const Mu_Nmm = Mu * 1e6;
+  const Rn = Mu_Nmm / (0.9 * b * d * d);
+  const rho = (0.85*fc/fy)*(1 - Math.sqrt(1 - 2*Rn/(0.85*fc)));
+  const As = rho * b * d;
+  const REBARS = [10,12,13,16,19,22,25,29,32];
+  const suggestions = REBARS.filter(dia => {
+    const n = Math.ceil(As / (Math.PI*dia*dia/4));
+    return n >= 2 && n <= 8;
+  }).slice(0,3).map(dia => {
+    const n = Math.ceil(As / (Math.PI*dia*dia/4));
+    const actual = n * Math.PI*dia*dia/4;
+    return `${n}D${dia} (As=${actual.toFixed(0)} mm²)`;
+  });
+  document.getElementById('as-result').innerHTML = `
+    <div style="background:linear-gradient(135deg,#F0FDF4,#ECFDF5);border:1.5px solid #BBF7D0;border-radius:14px;padding:16px;margin-bottom:12px;">
+      <p style="margin:0 0 4px;font-size:26px;font-weight:900;color:#15803D;letter-spacing:-1px;">As = ${As.toFixed(0)} mm²</p>
+      <p style="margin:0;font-size:12px;color:#64748B;">ρ = ${rho.toFixed(5)}  |  Rn = ${Rn.toFixed(3)} MPa</p>
+    </div>
+    <div class="code-block" style="font-size:11px;line-height:1.8;">
+Kombinasi tulangan yang disarankan:
+${suggestions.map(s=>'  → '+s).join('\n')}
+Ref: SNI 2847:2019 Pasal 9.6</div>`;
+}
+calcAs();
+
+// ══════════════════════════════════════════════════════════════════════════
+//  TAB 5: AI INGESTION CMS (HITL)
+// ══════════════════════════════════════════════════════════════════════════
+const CMS_QUEUE = [
+  { id:'DOC-0312', src:'bsn.go.id',   doc:'SNI 1729:2015 Bab 6',         conf:87, status:'PENDING'  },
+  { id:'DOC-0313', src:'pupr.go.id',  doc:'Tabel Baja WF 500-600',        conf:94, status:'PENDING'  },
+  { id:'DOC-0314', src:'bsn.go.id',   doc:'SNI 2847:2019 Pasal 18',       conf:78, status:'LOW_CONF' },
+  { id:'DOC-0315', src:'sni.litbang', doc:'Tulangan D29 & D32 Properties',conf:91, status:'PENDING'  },
+];
+let activeCmsDoc = 0;
+
+function renderCmsQueue() {
+  document.getElementById('cms-queue-list').innerHTML = CMS_QUEUE.map((q,i)=>`
+    <div onclick="activeCmsDoc=${i};renderCmsQueue();renderCmsDetail()"
+         style="padding:13px 14px;border-radius:14px;cursor:pointer;border:1.5px solid ${i===activeCmsDoc?'#A5B4FC':'#F1F5F9'};background:${i===activeCmsDoc?'linear-gradient(135deg,#EEF2FF,#F0F9FF)':'#FAFBFF'};margin-bottom:8px;transition:all .2s;box-shadow:${i===activeCmsDoc?'0 2px 12px rgba(99,102,241,0.12)':'none'};">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+        <span style="font-size:11px;font-weight:700;color:#3B82F6;font-family:monospace;">${q.id}</span>
+        <span class="badge ${q.status==='LOW_CONF'?'badge-orange':(q.status==='APPROVED'?'badge-green':(q.status==='REJECTED'?'badge-red':(q.status==='EDITING'?'badge-indigo':'badge-blue')))}">${q.status}</span>
+      </div>
+      <p style="margin:0 0 6px;font-size:12px;color:#475569;font-weight:500;">${q.doc}</p>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span style="font-size:10px;color:#94A3B8;">${q.src}</span>
+        <div class="meter-bar" style="flex:1;"><div class="meter-fill" style="width:${q.conf}%;background:${q.conf>90?'#16A34A':q.conf>80?'#3B82F6':'#EA580C'};"></div></div>
+        <span style="font-size:10px;font-weight:700;color:${q.conf>90?'#16A34A':q.conf>80?'#3B82F6':'#EA580C'};">${q.conf}%</span>
+      </div>
+    </div>`).join('');
+}
+
+function renderCmsDetail() {
+  const q = CMS_QUEUE[activeCmsDoc];
+  const isApproved = q.status === 'APPROVED';
+  const isRejected = q.status === 'REJECTED';
+
+  const rawTexts = [
+    `Bab 6 – Desain Komponen Struktur Baja\n\n6.1 Umum\nKomponen struktur yang memikul gaya aksial tarik harus didesain\nsesuai persyaratan dalam pasal ini.\n\n6.2 Kuat Tarik\nKuat tarik rencana, φtPn, harus lebih besar dari kuat tarik perlu, Pu:\nφtPn ≥ Pu\n\nDimana:\nφt = 0.90 (kelelehan penampang bruto)\nφt = 0.75 (fraktur penampang neto)\nPn = kuat nominal tarik\n\nTABEL 6.1 - KAPASITAS PENAMPANG\nProfil | Ag (cm²) | An (cm²) | Pn-leleh (kN) | Pn-fraktur\nWF200 | 26.67 | 24.11 | 666.8 | 733.1\nWF300 | 46.78 | 42.35 | 1169.5| 1295.5\n\nCatatan: Nilai di atas menggunakan BJ41 (fy=250 MPa, fu=410 MPa)`,
+    `TABEL WF 500 DAN 600\n\nProfil WF 500×200\nH=500mm B=200mm tw=10.0mm tf=16.0mm\nA=114.2 cm² Ix=47800 cm⁴ Sx=1910 cm³\nIy=2140 cm⁴ Sy=214 cm³ Zx=2140 cm³\nrx=20.5cm ry=4.33cm berat=89.7kg/m\n\nProfil WF 600×200\nH=600mm B=200mm tw=11.0mm tf=17.0mm\nA=134.4 cm² Ix=75600 cm⁴ Sx=2520 cm³\nIy=2270 cm⁴ Sy=227 cm³ Zx=2870 cm³\nrx=23.7cm ry=4.11cm berat=106 kg/m\n\nGrade: BJ41 | fy=250MPa | fu=410MPa`,
+    `SNI 2847:2019 Pasal 18 - Struktur Tahan Gempa\n\n18.1 Lingkup\nPasal ini berlaku untuk komponen struktur yang memikul beban\nsismik pada bangunan gedung dengan Kategori Desain Seismik D, E, F.\n\n18.2 Balok SRPMK\n18.2.1 Batasan dimensi:\n- Rasio lebar terhadap tinggi ≥ 0.3\n- Lebar balok tidak boleh < 250 mm\n\n18.2.3 Tulangan longitudinal:\n- As min = max(0.25√fc'/fy; 1.4/fy)\n- As max = 0.025 Ag\n- Paling sedikit 2 batang tulangan atas dan bawah\n\nNilai terdeteksi:\nAs_min = max(0.25√25/400, 1.4/400) = 0.00313\nAs_max = 0.025`,
+    `TULANGAN BETON - D29 & D32\n\nDiameter 29 mm (D29):\n- Diameter nominal: 28.6 mm\n- Luas penampang: 645 mm²\n- Berat: 5.06 kg/m\n- Standar: SNI 2052:2017 / ASTM A615 Grade 60\n\nDiameter 32 mm (D32):\n- Diameter nominal: 31.8 mm\n- Luas penampang: 794 mm²\n- Berat: 6.23 kg/m\n- Standar: SNI 2052:2017 / ASTM A615 Grade 60\n\nfy = 400 MPa (minimum)\nfu = 560 MPa (minimum)\nElongasi minimum: 7% pada gauge length 200mm`,
+  ];
+
+  const extractedData = [
+    { table:'sni_articles', fields:[
+      {k:'doc_id', v:'SNI-1729-2015', conf:99, ok:true},
+      {k:'article_no', v:'Pasal 6.2', conf:96, ok:true},
+      {k:'phi_t_yield', v:'0.90', conf:95, ok:true},
+      {k:'phi_t_fracture', v:'0.75', conf:93, ok:true},
+      {k:'formula', v:'φtPn ≥ Pu', conf:88, ok:true},
+      {k:'table_data', v:'WF200: Ag=26.67 cm²', conf:72, ok:false},
+    ]},
+    { table:'steel_sections', fields:[
+      {k:'designation_1', v:'WF 500×200', conf:99, ok:true},
+      {k:'h_mm_1', v:'500', conf:99, ok:true},
+      {k:'bf_mm_1', v:'200', conf:99, ok:true},
+      {k:'tw_mm_1', v:'10.0', conf:95, ok:true},
+      {k:'ix_cm4_1', v:'47800', conf:91, ok:true},
+      {k:'weight_kgm_1', v:'89.7', conf:97, ok:true},
+      {k:'designation_2', v:'WF 600×200', conf:99, ok:true},
+      {k:'ix_cm4_2', v:'75600', conf:88, ok:true},
+    ]},
+    { table:'sni_articles', fields:[
+      {k:'pasal', v:'18.2.1', conf:97, ok:true},
+      {k:'b_min_mm', v:'250', conf:94, ok:true},
+      {k:'rasio_min', v:'0.3', conf:89, ok:true},
+      {k:'as_min_expr', v:'max(0.25√fc\'/fy; 1.4/fy)', conf:82, ok:true},
+      {k:'as_max', v:'0.025 Ag', conf:85, ok:true},
+      {k:'catatan', v:'KDS D, E, F saja', conf:68, ok:false},
+    ]},
+    { table:'rebar_sizes', fields:[
+      {k:'diameter_D29', v:'28.6 mm', conf:99, ok:true},
+      {k:'area_D29_mm2', v:'645', conf:98, ok:true},
+      {k:'weight_D29', v:'5.06 kg/m', conf:97, ok:true},
+      {k:'diameter_D32', v:'31.8 mm', conf:99, ok:true},
+      {k:'area_D32_mm2', v:'794', conf:99, ok:true},
+      {k:'weight_D32', v:'6.23 kg/m', conf:97, ok:true},
+      {k:'fy_min', v:'400 MPa', conf:95, ok:true},
+    ]},
+  ];
+
+  const data = extractedData[activeCmsDoc];
+  const raw  = rawTexts[activeCmsDoc];
+
+  document.getElementById('cms-detail').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;height:100%;position:relative;">
+
+      <!-- LEFT: Document viewer -->
+      <div style="border-right:1.5px solid #F1F5F9;padding:22px;overflow-y:auto;max-height:560px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:13px;font-weight:700;color:#1E293B;">📄 Dokumen Sumber</span>
+            <span class="badge ${q.conf>90?'badge-green':q.conf>80?'badge-blue':'badge-orange'}">Conf: ${q.conf}%</span>
+          </div>
+          <span style="font-size:11px;font-weight:600;color:#94A3B8;font-family:monospace;">${q.src}</span>
+        </div>
+        <div style="background:#F8FAFF;border:1.5px solid #E2E8F0;border-radius:14px;padding:16px;font-family:'JetBrains Mono','Fira Code','Courier New',monospace;font-size:11px;color:#3730A3;line-height:1.8;white-space:pre-wrap;max-height:340px;overflow-y:auto;">${raw}</div>
+        <div style="margin-top:12px;padding:12px 14px;background:#FFF7ED;border:1.5px solid #FED7AA;border-radius:12px;">
+          <p style="margin:0;font-size:11px;color:#EA580C;font-weight:500;">⚠ AI Annotation: ${q.conf < 90 ? 'Confidence rendah — verifikasi manual diperlukan' : 'Ekstraksi berhasil — cek singkat disarankan'}</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: AI Extracted form -->
+      <div style="padding:22px;overflow-y:auto;max-height:560px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+          <span style="font-size:13px;font-weight:700;color:#1E293B;">🤖 Data Ekstraksi AI</span>
+          <span class="badge badge-indigo" style="font-family:monospace;font-size:10px;">→ ${data.table}</span>
+        </div>
+
+        ${data.fields.map(f=>`
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
+            <label style="font-size:10px;font-weight:700;color:#64748B;font-family:monospace;letter-spacing:.02em;">${f.k}</label>
+            <div style="display:flex;align-items:center;gap:7px;">
+              <div class="meter-bar" style="width:44px;"><div class="meter-fill" style="width:${f.conf}%;background:${f.conf>90?'#16A34A':f.conf>80?'#3B82F6':'#EA580C'};"></div></div>
+              <span style="font-size:10px;font-weight:700;color:${f.conf>90?'#16A34A':f.conf>80?'#3B82F6':'#EA580C'};">${f.conf}%</span>
+              <span style="font-size:13px;">${f.ok?'✅':'⚠️'}</span>
+            </div>
+          </div>
+          <input class="input-field" value="${f.v}"
+            style="font-size:12px;padding:8px 12px;${!f.ok?'border-color:#FDBA74;background:#FFF7ED;box-shadow:0 0 0 2px rgba(234,88,12,0.1);':''}"
+            oninput="CMS_QUEUE[${activeCmsDoc}].status='EDITING';renderCmsQueue()"/>
+        </div>`).join('')}
+
+        <div style="display:flex;gap:8px;margin-top:20px;padding-top:20px;border-top:1.5px solid #F1F5F9;flex-wrap:wrap;">
+          <button class="btn-green" style="flex:1;" onclick="approveCms(${activeCmsDoc})">✓ Approve to Production</button>
+          <button class="btn-ghost" style="font-size:12px;color:#DC2626;border-color:#FECACA;" onclick="rejectCms(${activeCmsDoc})">✕ Reject</button>
+          <button class="btn-ghost" style="font-size:12px;" onclick="alert('Mengirim kembali ke AI dengan catatan koreksi...')">↩ Koreksi</button>
+        </div>
+      </div>
+
+      <!-- Approved overlay -->
+      <div id="cms-approved-overlay" class="approved-overlay ${isApproved||isRejected?'show':''}">
+        <div style="text-align:center;padding:40px 30px;">
+          <div style="font-size:64px;margin-bottom:16px;">${isRejected?'❌':'✅'}</div>
+          <p style="font-size:22px;font-weight:800;color:${isRejected?'#DC2626':'#16A34A'};margin:0 0 8px;letter-spacing:-.5px;">${isRejected?'Ditolak':'Disetujui!'}</p>
+          <p style="font-size:13px;color:#64748B;margin:0 0 20px;line-height:1.5;">${isRejected?'Data dihapus dari antrian review.':'Data berhasil dipromosikan ke production database.'}</p>
+          <button class="btn-ghost" onclick="CMS_QUEUE[${activeCmsDoc}].status='PENDING';renderCmsQueue();renderCmsDetail()">↩ Reset Status</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function approveCms(idx) {
+  CMS_QUEUE[idx].status = 'APPROVED';
+  renderCmsQueue();
+  renderCmsDetail();
+}
+function rejectCms(idx) {
+  CMS_QUEUE[idx].status = 'REJECTED';
+  renderCmsQueue();
+  renderCmsDetail();
+}
+
+document.getElementById('tab-cms').innerHTML = `
+<div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
+    <div>
+      <h1 style="margin:0;font-size:24px;font-weight:800;color:#0F172A;letter-spacing:-.5px;">AI Ingestion CMS</h1>
+      <p style="margin:5px 0 0;font-size:13px;color:#64748B;">Human-in-the-Loop Verification Workspace — Staging Pipeline</p>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="badge badge-orange">4 items pending</span>
+      <button class="btn-teal" style="font-size:12px;" onclick="alert('Menjalankan AI crawl manual...')">▶ Run AI Crawl</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:290px 1fr;gap:18px;">
+
+    <!-- Queue sidebar -->
+    <div>
+      <div class="card" style="padding:20px;margin-bottom:14px;">
+        <p style="margin:0 0 14px;font-size:13px;font-weight:700;color:#0F172A;">Antrian Review</p>
+        <div id="cms-queue-list"></div>
+      </div>
+
+      <div class="card-indigo" style="padding:18px;">
+        <p style="margin:0 0 14px;font-size:12px;font-weight:700;color:#3730A3;">Pipeline Stats</p>
+        ${[
+          ['Diproses hari ini','47'],
+          ['Approved','38'],
+          ['Rejected','5'],
+          ['Pending review','4'],
+          ['Rata-rata conf.','89%'],
+        ].map(([l,v])=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(165,180,252,0.2);">
+          <span style="font-size:12px;color:#64748B;">${l}</span>
+          <span style="font-size:13px;font-weight:700;color:#4F46E5;">${v}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- Detail verification terminal -->
+    <div class="card" style="overflow:hidden;position:relative;border:1.5px solid #E2E8F0;">
+      <div id="cms-detail" style="position:relative;"></div>
+    </div>
+  </div>
+</div>`;
+
+renderCmsQueue();
+renderCmsDetail();
+
+// ─── GLOBAL SEARCH ─────────────────────────────────────────────────────────
+function globalSearch(q) {
+  const val = q.trim();
+  if (!val) return;
+  // Switch to SNI tab and sync its local search field
+  switchTab('sni');
+  const localSearch = document.getElementById('sni-search');
+  if (localSearch) {
+    localSearch.value = val;
+    filterSNI();
+  }
+}
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+window.addEventListener('load', () => {
+  doConvert();
+  setTimeout(() => {
+    document.querySelectorAll('.meter-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => el.style.width = w, 100);
+    });
+  }, 200);
+});
+</script>
+</body>
+</html>
